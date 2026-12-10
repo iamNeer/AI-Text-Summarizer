@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from backend.summarizer import summarize
+from backend.summarizer import summarize,summarize_long
 
 app = FastAPI(title="AI Text Summarizer")
 
@@ -24,7 +24,7 @@ def health():
 @app.post("/summarize", response_model=SummarizeResponse)
 def summarize_endpoint(req: SummarizeRequest):
     try:
-        result = summarize(req.text, req.style, req.max_words)
+        result = summarize_long(req.text, req.style, req.max_words)
     except Exception:
         raise HTTPException(status_code=502, detail="The AI service failed. Try again.")
     return SummarizeResponse(summary=result)
