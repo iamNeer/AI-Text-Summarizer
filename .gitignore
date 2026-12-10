@@ -1,0 +1,4 @@
+neer/
+venv/
+.env
+__pycache__/
